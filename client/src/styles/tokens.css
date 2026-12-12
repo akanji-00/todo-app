@@ -1,0 +1,34 @@
+:root,
+[data-theme="light"] {
+  --bg: hsl(0 0% 98%);
+  --surface: #fff;
+  --text: hsl(235 19% 35%);
+  --text-done: hsl(233 11% 84%);
+  --text-muted: hsl(236 9% 61%);
+  --text-hover: hsl(235 19% 35%);
+  --divider: hsl(236 33% 92%);
+  --shadow: 0 35px 50px -15px hsl(236 20% 70% / 0.35);
+  --hero-desktop: url("/hero-light.jpg");
+  --hero-mobile: url("/hero-light-mobile.jpg");
+}
+
+[data-theme="dark"] {
+  --bg: hsl(235 21% 11%);
+  --surface: hsl(235 24% 19%);
+  --text: hsl(234 39% 85%);
+  --text-done: hsl(233 14% 35%);
+  --text-muted: hsl(234 11% 52%);
+  --text-hover: hsl(236 33% 92%);
+  --divider: hsl(237 14% 26%);
+  --shadow: 0 35px 50px -15px hsl(0 0% 0% / 0.5);
+  --hero-desktop: url("/hero-dark.jpg");
+  --hero-mobile: url("/hero-dark-mobile.jpg");
+}
+
+:root {
+  /* theme-independent */
+  --accent: hsl(220 98% 61%);
+  --check-gradient: linear-gradient(135deg, hsl(192 100% 67%), hsl(280 87% 65%));
+  --radius: 5px;
+  --font: "Josefin Sans", system-ui, sans-serif;
+}
