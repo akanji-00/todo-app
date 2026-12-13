@@ -1,12 +1,21 @@
 /* ---------- Layout ---------- */
 .hero {
-  position: absolute; inset: 0 0 auto 0;
+  position: absolute;
+  inset: 0 0 auto 0;
   height: 200px;
-  background: var(--hero-mobile) center / cover no-repeat;
-  z-index: -1;
+  background-image: url("../assets/hero-light-mobile.jpg"), var(--hero-gradient);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
+[data-theme="dark"] .hero {
+  background-image: url("../assets/hero-dark-mobile.jpg"), var(--hero-gradient);
+}
+
+
 .container {
+  position: relative; /* sits above the hero */
   width: min(540px, 100% - 48px);
   margin-inline: auto;
   padding-top: 48px;
@@ -101,7 +110,8 @@
 
 /* ---------- Desktop ---------- */
 @media (min-width: 600px) {
-  .hero { height: 300px; background-image: var(--hero-desktop); }
+ .hero { height: 300px; background-image: url("../assets/hero-light.jpg"), var(--hero-gradient); }
+ [data-theme="dark"] .hero { background-image: url("../assets/hero-dark.jpg"), var(--hero-gradient); }
   .container { padding-top: 70px; }
   .header { margin-bottom: 40px; }
   .header h1 { font-size: 40px; letter-spacing: 0.5em; }
