@@ -1,9 +1,11 @@
+import { useTheme } from "./hooks/useTheme";
 import ThemeToggle from "./components/ThemeToggle";
 import TodoInput from "./components/TodoInput";
 import TodoList from "./components/TodoList";
 import { useTodos } from "./hooks/useTodos";
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const {
     visibleTodos, itemsLeft, hasCompleted, filter, setFilter,
     addTodo, toggleTodo, deleteTodo, clearCompleted,
@@ -15,7 +17,7 @@ export default function App() {
       <main className="container">
         <header className="header">
           <h1>Todo</h1>
-          <ThemeToggle />
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </header>
         <TodoInput onAdd={addTodo} />
         <TodoList
