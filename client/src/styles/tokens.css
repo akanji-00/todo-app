@@ -8,8 +8,8 @@
   --text-hover: hsl(235 19% 35%);
   --divider: hsl(236 33% 92%);
   --shadow: 0 35px 50px -15px hsl(236 20% 70% / 0.35);
-  --hero-desktop: url("/hero-light.jpg");
-  --hero-mobile: url("/hero-light-mobile.jpg");
+  --hero-desktop: url("/client/public/hero-light.jpg");
+  --hero-mobile: url("/client/public/hero-light-mobile.jpg");
 }
 
 [data-theme="dark"] {
@@ -21,8 +21,8 @@
   --text-hover: hsl(236 33% 92%);
   --divider: hsl(237 14% 26%);
   --shadow: 0 35px 50px -15px hsl(0 0% 0% / 0.5);
-  --hero-desktop: url("/hero-dark.jpg");
-  --hero-mobile: url("/hero-dark-mobile.jpg");
+  --hero-desktop: url("/client/public/hero-dark.jpg");
+  --hero-mobile: url("/client/public/hero-dark-mobile.jpg");
 }
 
 :root {
