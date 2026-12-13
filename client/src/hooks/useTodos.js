@@ -1,18 +1,37 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-const INITIAL_TODOS = [
-  { id: "1", text: "Complete online JavaScript course", completed: true },
-  { id: "2", text: "Jog around the park 3x", completed: false },
-  { id: "3", text: "10 minutes meditation", completed: false },
-  { id: "4", text: "Read for 1 hour", completed: false },
-  { id: "5", text: "Pick up groceries", completed: false },
-  { id: "6", text: "Complete Todo App on Frontend Mentor", completed: false },
-];
+const STORAGE_KEY = "todos";
+
+function loadTodos() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return []; // corrupted or blocked storage: start fresh
+  }
+}
+
+// const INITIAL_TODOS = [
+//   { id: "1", text: "Complete online JavaScript course", completed: true },
+//   { id: "2", text: "Jog around the park 3x", completed: false },
+//   { id: "3", text: "10 minutes meditation", completed: false },
+//   { id: "4", text: "Read for 1 hour", completed: false },
+//   { id: "5", text: "Pick up groceries", completed: false },
+//   { id: "6", text: "Complete Todo App on Frontend Mentor", completed: false },
+// ];
 
 export const FILTERS = ["All", "Active", "Completed"];
 
 export function useTodos() {
-  const [todos, setTodos] = useState(INITIAL_TODOS);
+  const [todos, setTodos] = useState(loadTodos);
+  useEffect(() => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+  } catch {
+    // Failing to save shouldn't crash the app.
+  }
+}, [todos]);
   const [filter, setFilter] = useState("All");
 
   const addTodo = (text) => {
