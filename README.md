@@ -9,3 +9,9 @@
 - **Derived data over stored data.** `visibleTodos` and `itemsLeft` are calculated from `todos` and `filter`.
 - **UUIDs as IDs, not array indexes**, so they stay stable through reordering and deletion.
 - **New todos append to the bottom**, which matches how `position` will work with drag and drop.
+
+### Phase 3: Theme
+- **Priority: saved choice, then OS preference, then light.** An explicit user choice beats the OS setting.
+- **Only persist on click**, so users who never chose keep following their OS.
+- **Inline script in index.html** duplicates the hook's logic deliberately, to avoid a flash of the wrong theme before React loads.
+- **Theme lives in a `data-theme` attribute + CSS variables**, so components contain no theme logic at all.
