@@ -122,3 +122,8 @@
   .filters--mobile { display: none; }
   .filters--desktop { display: flex; }
 }
+
+.empty { padding: 24px; text-align: center; color: var(--text-muted); border-bottom: 1px solid var(--divider); }
+
+.list-footer button:disabled { opacity: 0.5; cursor: default; }
+.list-footer button:disabled:hover { color: inherit; }
