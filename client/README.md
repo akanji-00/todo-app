@@ -1,16 +1,11 @@
-# React + Vite
+## Decisions log
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Phase 1: Design system
+- **Filters rendered twice (desktop footer, mobile card).** Simple, with CSS hiding the unused copy. Trade-off: duplication. Alternative: a `useMediaQuery` hook.
+- **`@media (hover: hover)` for the delete button** instead of a width breakpoint, because it targets the device's capability, not its screen size.
+- **Hero images live in `src/assets`** so Vite reports missing files loudly. Files in `public/` fail silently.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Phase 2: Todo state
+- **Derived data over stored data.** `visibleTodos` and `itemsLeft` are calculated from `todos` and `filter`.
+- **UUIDs as IDs, not array indexes**, so they stay stable through reordering and deletion.
+- **New todos append to the bottom**, which matches how `position` will work with drag and drop.
