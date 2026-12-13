@@ -1,10 +1,16 @@
-const OPTIONS = ["All", "Active", "Completed"];
+import { FILTERS } from "../hooks/useTodos";
 
-export default function Filters({ active = "All", className = "" }) {
+export default function Filters({ active, onChange, className = "" }) {
   return (
     <div className={`filters ${className}`} role="group" aria-label="Filter todos">
-      {OPTIONS.map((name) => (
-        <button key={name} aria-pressed={name === active}>{name}</button>
+      {FILTERS.map((name) => (
+        <button
+          key={name}
+          onClick={() => onChange(name)}
+          aria-pressed={name === active}
+        >
+          {name}
+        </button>
       ))}
     </div>
   );

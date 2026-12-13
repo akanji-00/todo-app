@@ -1,0 +1,61 @@
+import { useState } from "react";
+
+const INITIAL_TODOS = [
+  { id: "1", text: "Complete online JavaScript course", completed: true },
+  { id: "2", text: "Jog around the park 3x", completed: false },
+  { id: "3", text: "10 minutes meditation", completed: false },
+  { id: "4", text: "Read for 1 hour", completed: false },
+  { id: "5", text: "Pick up groceries", completed: false },
+  { id: "6", text: "Complete Todo App on Frontend Mentor", completed: false },
+];
+
+export const FILTERS = ["All", "Active", "Completed"];
+
+export function useTodos() {
+  const [todos, setTodos] = useState(INITIAL_TODOS);
+  const [filter, setFilter] = useState("All");
+
+  const addTodo = (text) => {
+    const trimmed = text.trim();
+    if (!trimmed) return; // ignore empty input
+    setTodos((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), text: trimmed, completed: false },
+    ]);
+  };
+
+  const toggleTodo = (id) => {
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, completed: !t.completed } : t))
+    );
+  };
+
+  const deleteTodo = (id) => {
+    setTodos((prev) => prev.filter((t) => t.id !== id));
+  };
+
+  const clearCompleted = () => {
+    setTodos((prev) => prev.filter((t) => !t.completed));
+  };
+
+  // Derived data: calculated on every render, never stored
+  const visibleTodos = todos.filter((t) => {
+    if (filter === "Active") return !t.completed;
+    if (filter === "Completed") return t.completed;
+    return true;
+  });
+  const itemsLeft = todos.filter((t) => !t.completed).length;
+  const hasCompleted = todos.length > itemsLeft;
+
+  return {
+    visibleTodos,
+    itemsLeft,
+    hasCompleted,
+    filter,
+    setFilter,
+    addTodo,
+    toggleTodo,
+    deleteTodo,
+    clearCompleted,
+  };
+}
