@@ -22,3 +22,24 @@
 - **Drag handle is the text, not the whole row**, so Space on the checkbox doesn't start a drag.
 - **Three sensors**: mouse (5px distance), touch (200ms hold) and keyboard. Thresholds stop accidental drags.
 - **Custom screen-reader announcements** because the defaults read out UUIDs.
+
+
+### Phase 5: API
+- **Layers: routes → controllers → repository.** Each has one job; SQL never appears outside `db/`.
+- **better-sqlite3 + SQLite:** synchronous and zero-setup. SQL skills transfer to Postgres.
+- **Prepared statements everywhere** to prevent SQL injection.
+- **Validation in controllers** plus `CHECK` constraints in the schema (defence in depth).
+- **Reorder sends the full id list, in a transaction.** Trade-off: O(n) writes per drag, and a stale list from another device returns 409 instead of silently corrupting order. Alternative: fractional indexing.
+- **Positions may have gaps after deletes.** Only relative order matters; reorder renumbers.
+- **`app.js` is separate from `index.js`** so tests can import the app without opening a port.
+- **Specific routes (`/completed`, `/reorder`) are declared before `/:id`.**
+
+## API
+| Method | Route | Body | Success |
+|---|---|---|---|
+| GET | /api/todos | | 200 array |
+| POST | /api/todos | `{text}` | 201 todo |
+| PATCH | /api/todos/:id | `{text?, completed?}` | 200 todo |
+| DELETE | /api/todos/:id | | 204 |
+| DELETE | /api/todos/completed | | 200 `{deleted}` |
+| PUT | /api/todos/reorder | `{ids: []}` | 200 array |
