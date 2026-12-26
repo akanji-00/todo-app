@@ -85,6 +85,24 @@
 }
 .todo-item__delete { display: grid; place-items: center; opacity: 1; }
 
+.todo-item { position: relative; background: var(--surface); }
+
+.todo-item__text { user-select: none; }
+.todo-item__text[aria-roledescription="sortable"] { cursor: grab; }
+.todo-item__text:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* The "lifted" state */
+.todo-item--dragging {
+  z-index: 1;
+  box-shadow: var(--shadow);
+  cursor: grabbing;
+}
+.todo-item--dragging .todo-item__text { cursor: grabbing; }
+
 /* Hide the delete button only on devices that can hover */
 @media (hover: hover) {
   .todo-item__delete { opacity: 0; }
