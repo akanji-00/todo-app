@@ -43,3 +43,12 @@
 | DELETE | /api/todos/:id | | 204 |
 | DELETE | /api/todos/completed | | 200 `{deleted}` |
 | PUT | /api/todos/reorder | `{ids: []}` | 200 array |
+
+
+### Phase 6: Connecting
+- **The server is the source of truth**; React state is a cache. Removed localStorage persistence to avoid two sources of truth.
+- **Optimistic updates** for toggle, delete, clear and reorder; **wait for the server** for add (it assigns id and position).
+- **On failure: show a notice and re-fetch** rather than restoring a snapshot, which can undo concurrent changes.
+- **Idempotent requests:** toggle sends the target value, not "flip". A 404 on delete is treated as success.
+- **A ticket counter on reorder** stops a slow response from overwriting a newer drag.
+- **`fetch` doesn't reject on HTTP errors**, so the API wrapper checks `res.ok`.
