@@ -8,7 +8,7 @@ export default function App() {
   const { theme, toggleTheme } = useTheme();
   const {
     visibleTodos, itemsLeft, hasCompleted, filter, setFilter,
-    addTodo, toggleTodo, deleteTodo, clearCompleted,
+    addTodo, toggleTodo, deleteTodo, clearCompleted, reorderTodos
   } = useTodos();
 
   return (
@@ -29,8 +29,14 @@ export default function App() {
           onToggle={toggleTodo}
           onDelete={deleteTodo}
           onClearCompleted={clearCompleted}
+          canReorder={filter === "All"}
+          onReorder={reorderTodos}
         />
-        <p className="hint">Drag and drop to reorder list</p>
+        <p className="hint">
+            {filter === "All"
+              ? "Drag and drop to reorder list"
+              : "Switch to “All” to reorder the list"}
+        </p>
       </main>
     </>
   );
