@@ -145,3 +145,13 @@
 
 .list-footer button:disabled { opacity: 0.5; cursor: default; }
 .list-footer button:disabled:hover { color: inherit; }
+
+.status { padding: 24px; text-align: center; color: var(--text-muted); }
+.status button { margin-top: 8px; color: var(--accent); font-weight: 700; }
+
+.notice {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 14px 20px; margin-bottom: 16px;
+  border-left: 4px solid hsl(0 80% 60%);
+}
+.notice button { color: var(--text-muted); }
