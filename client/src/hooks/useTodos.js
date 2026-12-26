@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 
 const STORAGE_KEY = "todos";
 
+
+
 function loadTodos() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -66,6 +68,19 @@ export function useTodos() {
   const itemsLeft = todos.filter((t) => !t.completed).length;
   const hasCompleted = todos.length > itemsLeft;
 
+  const reorderTodos = (activeId, overId) => {
+  if (activeId === overId) return;
+  setTodos((prev) => {
+    const from = prev.findIndex((t) => t.id === activeId);
+    const to = prev.findIndex((t) => t.id === overId);
+    if (from === -1 || to === -1) return prev;
+    const next = [...prev];            // copy first: never mutate state
+    const [moved] = next.splice(from, 1);
+    next.splice(to, 0, moved);
+    return next;
+  });
+};
+
   return {
     visibleTodos,
     itemsLeft,
@@ -76,5 +91,6 @@ export function useTodos() {
     toggleTodo,
     deleteTodo,
     clearCompleted,
+    reorderTodos,
   };
 }
