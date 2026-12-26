@@ -15,3 +15,10 @@
 - **Only persist on click**, so users who never chose keep following their OS.
 - **Inline script in index.html** duplicates the hook's logic deliberately, to avoid a flash of the wrong theme before React loads.
 - **Theme lives in a `data-theme` attribute + CSS variables**, so components contain no theme logic at all.
+
+### Phase 4: Drag and drop
+- **dnd-kit over HTML5 drag events**: it supports touch and keyboard, which the native API handles poorly.
+- **Reordering only on the "All" filter.** Hidden items make "drop position" ambiguous. Because `reorderTodos` takes IDs not indexes, allowing it while filtered later is a one-line change.
+- **Drag handle is the text, not the whole row**, so Space on the checkbox doesn't start a drag.
+- **Three sensors**: mouse (5px distance), touch (200ms hold) and keyboard. Thresholds stop accidental drags.
+- **Custom screen-reader announcements** because the defaults read out UUIDs.
