@@ -2,6 +2,14 @@ import { randomUUID } from "node:crypto";
 import db from "./index.js";
 import * as repo from "./todosRepo.js";
 
+const force = process.argv.includes("--force");
+const { n } = db.prepare("SELECT COUNT(*) AS n FROM todos").get();
+
+if (n > 0 && !force) {
+  console.log(`Database already has ${n} todos. Use "npm run seed:reset" to wipe and reseed.`);
+  process.exit(0);
+}
+
 const SAMPLE = [
   ["Complete online JavaScript course", true],
   ["Jog around the park 3x", false],

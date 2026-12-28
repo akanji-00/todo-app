@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
+ "scripts": {
     "dev": "node --watch src/index.js",
     "start": "node src/index.js",
     "seed": "node src/db/seed.js",
+    "seed:reset": "node src/db/seed.js --force",
     "test": "vitest run"
-  },
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
