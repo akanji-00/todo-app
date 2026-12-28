@@ -67,7 +67,9 @@ export default function TodoList({
         )}
 
         <div className="list-footer">
-          <span>{itemsLeft} {itemsLeft === 1 ? "item" : "items"} left</span>
+          <span aria-live="polite">
+            {itemsLeft} {itemsLeft === 1 ? "item" : "items"} left
+          </span>
           <Filters className="filters--desktop" active={filter} onChange={onFilterChange} />
           <button onClick={onClearCompleted} disabled={!hasCompleted}>Clear Completed</button>
         </div>
