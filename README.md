@@ -52,3 +52,18 @@
 - **Idempotent requests:** toggle sends the target value, not "flip". A 404 on delete is treated as success.
 - **A ticket counter on reorder** stops a slow response from overwriting a newer drag.
 - **`fetch` doesn't reject on HTTP errors**, so the API wrapper checks `res.ok`.
+
+
+### Phase 7: Quality and delivery
+- **Server tests use an in-memory SQLite database** (DB_PATH=:memory:), so they are fast and never touch real data.
+- **Client tests mock the API module**, so hook logic is tested without a server, including the rollback path.
+- **Tests query by role and accessible name**, which keeps the UI honest for screen-reader users.
+- **Contrast decision:** <what you decided about the muted greys and why>.
+- **CI runs lint, tests and build on every PR**, and merging requires green checks.
+- **Single deployment:** Express serves the built client, so there's no CORS and one thing to host.
+- **SQLite needs a persistent disk.** If the host lacks one, the next step is Postgres. Only `db/` changes.
+
+## Running locally
+- `cd server && npm run seed && npm run dev`
+- `cd client && npm run dev`
+- Tests: `npm test` in either folder
