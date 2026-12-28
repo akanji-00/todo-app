@@ -1,3 +1,33 @@
+# Todo App
+
+A full-stack todo app with drag-and-drop reordering and a light/dark theme,
+built from a [Frontend Mentor](https://www.frontendmentor.io) design.
+
+**Live demo:** <add link after deploying>
+> The demo is shared: everyone sees the same list, and data may reset when the server restarts.
+> The first load can be slow if the server was asleep.
+
+<p>
+  <img src="docs/screenshots/desktop-light.jpeg" alt="Desktop, light theme" width="49%">
+  <img src="docs/screenshots/desktop-dark.jpeg" alt="Desktop, dark theme" width="49%">
+</p>
+<p>
+  <img src="docs/screenshots/mobile-light.jpeg" alt="Mobile, light theme" width="24%">
+  <img src="docs/screenshots/mobile-dark.jpeg" alt="Mobile, dark theme" width="24%">
+</p>
+
+## Features
+- Add, complete, delete and filter todos
+- Drag and drop reordering (mouse, touch and keyboard)
+- Light/dark theme that remembers your choice and follows your OS by default
+- Optimistic updates with error recovery
+- Responsive layout matching the mobile and desktop designs
+
+## Tech stack
+React + Vite, dnd-kit, plain CSS with design tokens, Node + Express,
+SQLite (better-sqlite3), Vitest + Supertest + Testing Library, GitHub Actions.
+
+
 ## Decisions log
 
 ### Phase 1: Design system
